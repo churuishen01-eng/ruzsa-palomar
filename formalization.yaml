@@ -1,8 +1,6 @@
-# 未完成、不得提交。作者、责任维护人、许可证均未获确认。
-# LOCAL DRAFT. Deliberately incomplete. Do not publish or submit.
-# Human authors and maintainers must choose their own public name strings.
-# A responsible rights holder must supply one full root licence and its exact
-# accepted SPDX identifier. Empty lists and null below must fail validation.
+# DRAFT: Not yet ready for submission; Palomar validation is pending.
+# Author, maintainer and license supplied by the project owner.
+# No human verification, peer review or official Palomar validation is claimed.
 version: "v0.4"
 project:
   name: "Ruzsa's conjecture on congruence-preserving sequences"
