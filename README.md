@@ -9,9 +9,11 @@
 ## What the three declarations say
 
 Take a sequence of integers $a_0,a_1,\ldots$. A positive step $k$ preserves congruences if $k$ divides $a_{n+k}-a_n$ at every $n\geq 0$. Write
+
 $$
   \rho(a)=\limsup_{n\to\infty}|a_n|^{1/n}.
 $$
+
 Here $e=\exp(1)$. By *polynomial* we mean that there is one $P\in\mathbb Q[X]$ with $P(n)=a_n$ for **every** nonnegative integer $n$. The coefficients need not all be integers.
 
 1. [`Ruzsa.primary_pseudo_polynomial`](Ruzsa/Proof.lean#L112) assumes congruence preservation at every **prime** step. If $\rho(a)<e$, the sequence is polynomial.
