@@ -1,0 +1,165 @@
+# 未完成、不得提交。作者、责任维护人、许可证均未获确认。
+# LOCAL DRAFT. Deliberately incomplete. Do not publish or submit.
+# Human authors and maintainers must choose their own public name strings.
+# A responsible rights holder must supply one full root licence and its exact
+# accepted SPDX identifier. Empty lists and null below must fail validation.
+version: "v0.4"
+project:
+  name: "Ruzsa's conjecture on congruence-preserving sequences"
+  description: >-
+    Let a be an integer sequence indexed by the nonnegative integers. If
+    a(n+p) is congruent to a(n) modulo p for every prime p and every n, and
+    the upper limit of the nth roots of |a(n)| is strictly less than e, one
+    rational polynomial gives every term. This includes the all-moduli
+    conjecture of Ruzsa. At equality a nonpolynomial sequence exists even
+    under the all-moduli congruences.
+  authors: ["Churui Shen"]
+  responsible_maintainers: ["Churui Shen"]
+  license: "CC-BY-NC-4.0"
+
+# This tree contains the proof development itself. No outside proof wrapper.
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11B50", "11B83"]
+
+# Proposed source-based description for human verification. The cited
+# conjectures are questions. No claim of discovery or priority is made.
+sources:
+  - title: "On primary pseudo-polynomials (Around Ruzsa's Conjecture)"
+    authors: ["Éric Delaygue", "Tanguy Rivoal"]
+    type: "paper"
+    id: "arXiv:2102.01534v2"
+    location: "https://arxiv.org/pdf/2102.01534v2#page=3"
+    relationship: "formalizes"
+    note: >-
+      Conjectures 1 and 2, Definition 1 and the polynomial convention on
+      pp. 1 and 3–4 supply the statements. The paper poses these conjectures.
+      The proof of the unrestricted implications is supplied in this project.
+  - title: "On pseudo-polynomials"
+    authors: ["R. R. Hall"]
+    type: "paper"
+    id: "doi:10.1112/S002557930000838X"
+    location: "Mathematika 18 (1971), 71–77, especially p. 76."
+    relationship: "adapts"
+    note: >-
+      The endpoint construction uses successive choices of Newton
+      coefficients. The attribution of the idea to Hall's sketch follows
+      Delaygue and Rivoal, p. 3, and the companion manuscript, Section 8.
+      This entry makes no claim that Hall stated the exact Lean formula.
+  - title: "素数同余的有限段定理"
+    type: "other"
+    id: "sha256:38c211de12de29546e7b4d3eab1f2cf94d6a73bd69440b74347f4c6867550648"
+    location: "Private project research note, 21 December 2026, Sections 1–6."
+    relationship: "adapts"
+    note: >-
+      The earlier candidate argument studies ranks, differential systems,
+      reduction at selected primes and a comparison modulo p squared.
+      The present proof works with one infinite sequence. It does not assume
+      or establish the candidate's uniform degree estimate for finite lists.
+      The private note is not independent documentation of priority.
+  - title: "Ruzsa's conjecture on congruence-preserving sequences"
+    type: "paper"
+    id: "sha256:78e01bf93a759ded2f8b75905661fb885919052846207618daa752d358eee08a"
+    location: "Unpublished companion manuscript, 21 December 2026, Sections 1 and 8."
+    relationship: "other"
+    note: >-
+      The manuscript explains this same project after the Lean development.
+      It is not evidence of a prior independent solution. The identifier
+      refers to the original TeX source, not to a later typesetting copy.
+  - title: "On Ruzsa's conjecture on congruence preserving functions"
+    authors: ["Éric Delaygue"]
+    type: "paper"
+    id: "arXiv:2502.13068v2"
+    location: "https://arxiv.org/pdf/2502.13068v2#page=2"
+    relationship: "background"
+    note: >-
+      Theorem 1.1 requires at most two singular directions at zero. Neither
+      implication here assumes this condition or invokes the result as an axiom.
+
+# No earlier external formalization has been identified in the limited checks.
+# The responsible humans must confirm the sources and any earlier Lean work.
+related_formalizations: []
+
+status:
+  scope: >-
+    The three compared results treat infinite integer sequences, a strict
+    root-growth bound, and an endpoint witness. The solution proves global
+    agreement with one rational polynomial where asserted. Counts below
+    exclude the three intentional Challenge proof holes.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "Ruzsa.primary_pseudo_polynomial"
+      file: "Ruzsa/Proof.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "Ruzsa.ruzsa_conjecture"
+      file: "Ruzsa/Proof.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+    - declaration: "Ruzsa.ruzsa_sharpness"
+      file: "Ruzsa/Sharpness.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        AI agents explored mathematical arguments, divided Lean development
+        among modules, elaborated and revised proofs, and performed separate
+        statement and dependency checks with Lean, Mathlib and external kernels.
+      prompting_notes: >-
+        Human direction included requests for a proof, concurrent work on
+        distinct lemmas, an English exposition and a separate adversarial audit.
+  notes: >-
+    AI assistance was substantial in the research, code and exposition.
+    Exact per-agent model assignments, costs and human contributions have
+    not been attested. No model is presented as a human author.
+
+fidelity:
+  divergences: >-
+    Allowing k=0 in the all-moduli condition adds only 0 dividing 0.
+    Index zero is retained in the conclusion. The exponent is real, and
+    the limsup is in the extended nonnegative reals. The named endpoint
+    result states equality for limsup and excludes a global polynomial.
+    Separate lemmas treat the ordinary limit and eventual agreement. They
+    are not additional Comparator targets. The companion manuscript uses
+    a tighter intermediate degree bound than the proof needs. No uniform
+    finite-sample degree bound or claim about Euler's constant is submitted.
+
+review:
+  # 用户明确说明，尚无人检查并理解这项工作。此处为 AI 审计和本地工具检查。
+  status: "agent-reviewed"
+  reviewers: ["Codex agents (statement, source and proof-export audits)"]
+  notes: >-
+    The requester explicitly reports that no human has yet checked and
+    understood this work. Review was by AI agents only, supplemented by
+    local tools. Agents checked the conjecture statements, dependencies
+    and proof export. Local checks of this draft include Lake Comparator,
+    Lean, NanoDa and con-ron. No human verification, peer review, author
+    endorsement, Palomar verification, registration or priority is claimed.
+
+alignment:
+  namespace: "Ruzsa"
+  statements:
+    - source: "Delaygue–Rivoal, Conjecture 2. Companion manuscript, Theorem 1.1."
+      lean: "Ruzsa.primary_pseudo_polynomial"
+      module: "Ruzsa.Proof"
+      status: "proved"
+      note: "Prime steps, strict root-growth threshold, all nonnegative indices."
+    - source: "Delaygue–Rivoal, Conjecture 1. Companion manuscript, Corollary 1.2, first assertion."
+      lean: "Ruzsa.ruzsa_conjecture"
+      module: "Ruzsa.Proof"
+      status: "proved"
+      note: "Every positive step, with the harmless zero step also included."
+    - source: "Companion manuscript, Proposition 8.1, consequence used for sharpness."
+      lean: "Ruzsa.ruzsa_sharpness"
+      module: "Ruzsa.Sharpness"
+      status: "proved"
+      note: "All moduli, limsup equal to e, and no global rational polynomial."
